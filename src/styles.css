@@ -6199,3 +6199,101 @@ body .home-resume-action { width: fit-content; max-width: 100%; }
 [data-theme="dark"] .lume-profile-hero {
   background: linear-gradient(135deg, #102d31, #173b33) !important;
 }
+
+/* --------------------------------------------------------------------------
+   Theme contract — intentionally last
+
+   Older route styles pre-date the semantic palette and often set a surface
+   colour directly. Keep this final contract small but decisive: a light page
+   is paper/ink, a dark page is truly night/ink, and the shared chrome never
+   borrows a translucent colour from a different route.
+   -------------------------------------------------------------------------- */
+:root:not(.dark):not([data-theme="dark"]) {
+  color-scheme: light;
+  --bg-primary: #f6f8f7;
+  --bg-secondary: #ffffff;
+  --surface-raised: #ffffff;
+  --text-primary: #16332c;
+  --text-secondary: #587069;
+  --border: #cddbd4;
+  --header-bg: #ffffff;
+  --header-border: #d7e2dc;
+  --header-link: #3f5c54;
+  --studio-mint: #e8f2ec;
+  --accent-teal: #176b55;
+  --studio-shadow: 0 7px 22px rgba(22, 51, 44, .06);
+}
+
+html.dark,
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-primary: #0d1715;
+  --bg-secondary: #14231f;
+  --surface-raised: #1a2d27;
+  --text-primary: #eff8f3;
+  --text-secondary: #afc6ba;
+  --border: #2d473d;
+  --header-bg: #101d19;
+  --header-border: #294238;
+  --header-link: #d3e6dc;
+  --studio-mint: #1a332a;
+  --accent-teal: #8fe0ba;
+  --studio-shadow: 0 10px 26px rgba(0, 0, 0, .24);
+}
+
+html.dark body,
+html[data-theme="dark"] body {
+  background: var(--bg-primary) !important;
+  color: var(--text-primary);
+}
+
+html.dark :is(.lume-home-page, .lume-games-page, .lume-lessons-page, .lume-community-page, .lume-profile-page),
+html[data-theme="dark"] :is(.lume-home-page, .lume-games-page, .lume-lessons-page, .lume-community-page, .lume-profile-page) {
+  background: var(--bg-primary) !important;
+  color: var(--text-primary);
+}
+
+html.dark :is(.lume-app-header, .lume-mobile-tabs),
+html[data-theme="dark"] :is(.lume-app-header, .lume-mobile-tabs) {
+  background: var(--header-bg) !important;
+  border-color: var(--header-border) !important;
+  box-shadow: none !important;
+}
+
+html.dark :is(.card-modern, .card-duo, .lume-game-card, .lume-lesson-card, .lume-stat-card, .lume-achievement-card, .lume-post-card, .lume-community-panel, .lume-create-post, .lume-lessons-filters, .lume-profile-tabs),
+html[data-theme="dark"] :is(.card-modern, .card-duo, .lume-game-card, .lume-lesson-card, .lume-stat-card, .lume-achievement-card, .lume-post-card, .lume-community-panel, .lume-create-post, .lume-lessons-filters, .lume-profile-tabs) {
+  background: var(--bg-secondary) !important;
+  border-color: var(--border) !important;
+  box-shadow: var(--studio-shadow) !important;
+}
+
+html.dark :is(.lume-lessons-hero, .lume-community-hero, .lume-profile-hero),
+html[data-theme="dark"] :is(.lume-lessons-hero, .lume-community-hero, .lume-profile-hero) {
+  background: linear-gradient(135deg, #112b25, #17372e) !important;
+  border-bottom-color: #315448 !important;
+  color: var(--text-primary) !important;
+}
+
+html.dark :is(.lume-lessons-hero, .lume-community-hero, .lume-profile-hero) :is(h1, h2, h3, p, span, div),
+html[data-theme="dark"] :is(.lume-lessons-hero, .lume-community-hero, .lume-profile-hero) :is(h1, h2, h3, p, span, div) {
+  color: inherit !important;
+}
+
+html.dark :is(.lume-lessons-hero, .lume-community-hero, .lume-profile-hero) p,
+html[data-theme="dark"] :is(.lume-lessons-hero, .lume-community-hero, .lume-profile-hero) p {
+  color: var(--text-secondary) !important;
+  opacity: 1 !important;
+}
+
+html.dark .lume-mobile-tabs a[aria-current="page"],
+html[data-theme="dark"] .lume-mobile-tabs a[aria-current="page"] {
+  background: #1d382f !important;
+  color: #a3e8c6 !important;
+}
+
+@media (max-width: 767px) {
+  html.dark .lume-mobile-tabs,
+  html[data-theme="dark"] .lume-mobile-tabs {
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, .22) !important;
+  }
+}

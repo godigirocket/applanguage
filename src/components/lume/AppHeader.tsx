@@ -330,6 +330,9 @@ export function AppHeader() {
                   const next = theme === "light" ? "dark" : "light";
                   setTheme(next);
                   localStorage.setItem("lume_theme", next);
+                  // Keep every mounted header/control in sync when the theme is
+                  // changed from this one. The root also listens to this event.
+                  window.dispatchEvent(new Event("lume-theme-changed"));
                 }}
                 style={{
                   width: "36px",
